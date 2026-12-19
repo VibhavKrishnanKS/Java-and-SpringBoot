@@ -36,10 +36,13 @@ class Datatypes {
         // character - Single character - 'a', 'B', '9'
         // Char -> 2 bytes. Follows something called UNICODE
         char c = 'K';
+        // Character can also be numbers as well
+        char ch = '8';
 
         // Boolean - True or False (The only value we can have here is True (or) False)
         boolean isFun = true;
         System.out.println("c = " + c);
+        System.out.println("ch = " + ch);
         System.out.println("isFun = " + isFun);
     }   
 }
