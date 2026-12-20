@@ -38,6 +38,7 @@ class Datatypes {
         char c = 'K';
         // Character can also be numbers as well
         char ch = '8';
+        char ab = '@';
 
         // Boolean - True or False (The only value we can have here is True (or) False)
         boolean isFun = true;
