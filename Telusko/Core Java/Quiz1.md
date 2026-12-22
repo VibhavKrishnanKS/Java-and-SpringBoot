@@ -10,4 +10,12 @@
 
 3. Why is `0b1010L` a valid long literal in Java?
 
-   `0b1010L` combines a binary prefix (`0b`) with a long suffix (`L`). `0b1010` is the binary representation of 10 (decimal), and `L` makes it a long instead of an int. Java allows mixing any numeric literal format (binary `0b`, hex `0x`, octal `0`) with type suffixes (`L`, `F`, `D`). 
+   `0b1010L` combines a binary prefix (`0b`) with a long suffix (`L`). `0b1010` is the binary representation of 10 (decimal), and `L` makes it a long instead of an int. Java allows mixing any numeric literal format (binary `0b`, hex `0x`, octal `0`) with type suffixes (`L`, `F`, `D`).
+
+4. Why is `char c = "a";` invalid while `char c = 97;` and `char c = '\u0061';` are valid?
+
+   `"a"` is a `String` literal (double quotes), not a `char` literal. Single quotes are for chars, double quotes for Strings. `char c = 97;` is valid because `char` is an integral type and 97 is the Unicode value for `'a'`. `char c = '\u0061';` is valid because `\u0061` is a Unicode escape sequence for `'a'`.
+
+5. What is the default value assigned to a variable of boolean type?
+
+   `false`. Instance and static boolean variables default to `false` if not explicitly initialized. 
