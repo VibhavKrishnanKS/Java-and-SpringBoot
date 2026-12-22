@@ -24,13 +24,13 @@
 
    The high-order bit (most significant bit, or MSB) is the sign bit in Java's two's complement representation. If the MSB is 0, the number is positive; if the MSB is 1, the number is negative. For example, in a byte: `00000101` = 5 (MSB=0, positive), `11111011` = -5 (MSB=1, negative). The MSB carries a negative weight (-128 for a byte), so setting it to 1 makes the number negative.
 
-   **Three signed integer representations (example: -5 in 8 bits):**
+   **Three signed integer representations (example: -5 in 8 bits, starting from +5 = `00000101`):**
 
-   | Representation | Binary | How to read |
-   |----------------|--------|-------------|
-   | Sign-magnitude | `10000101` | MSB = sign, rest = magnitude (5) |
-   | One's complement | `11111010` | MSB = sign, invert rest to get magnitude (5) |
-   | Two's complement | `11111011` | MSB = sign, invert rest + 1 to get magnitude (5) |
+   | Representation    | Binary    | How to compute                                   | How to read |
+   |-------------------|-----------|--------------------------------------------------|-------------|
+   | Sign-magnitude    | `10000101` | Set MSB to 1, keep magnitude                    | MSB = sign, rest = magnitude (5) |
+   | One's complement  | `11111010` | Invert all bits (`00000101` → `11111010`)        | MSB = sign, invert rest to get magnitude (5) |
+   | Two's complement  | `11111011` | Invert all bits, then add 1 (`00000101` → `11111010` → `11111011`) | MSB = sign, invert rest + 1 to get magnitude (5) |
 
    **Why Java uses two's complement:**
    - Arithmetic works the same for positive and negative numbers (no special circuitry needed)
