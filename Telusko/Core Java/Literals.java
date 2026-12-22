@@ -20,5 +20,18 @@ class Literals {
         //If i want to store a very big number
         double num5 = 12e10; // This is the representation of 12 * 10^10
         System.out.println(num5);
+
+        // // What if we assign a boolean
+        // Only 2 types of assignment are possible for boolean datatype - true/false (or) an expression (1==1)
+        // Also True/TRUE - are not accepted
+        // boolean num6 = 1; // We get Compilation error for this case
+        // System.out.println(num6);
+        boolean num6 = true;
+        System.out.println(num6);
+
+        char c = 'a';
+        System.out.println(c);
+        c++; // What if we increment this value
+        System.out.println(c); // and print it here again - we get the updated value to b
     }
 }
