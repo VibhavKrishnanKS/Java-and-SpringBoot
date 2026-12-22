@@ -34,6 +34,8 @@
 
    **Note:** In one's/two's complement, you invert ALL bits (including MSB) — the MSB becomes the sign bit as a result, not because you set it specially. In sign-magnitude, you DO treat the MSB specially by setting it to 1 for negative.
 
+   **When computing magnitude:** Ignore the MSB (it's just the sign indicator) and work only with the remaining bits. For example, in `11111011` (two's complement -5): MSB=1 (negative), remaining bits `1111011` → invert + 1 → `0000101` = 5 (magnitude).
+
    **Why Java uses two's complement:**
    - Arithmetic works the same for positive and negative numbers (no special circuitry needed)
    - No "negative zero" problem (sign-magnitude has +0 and -0)
