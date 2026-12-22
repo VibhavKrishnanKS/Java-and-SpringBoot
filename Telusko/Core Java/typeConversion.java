@@ -38,5 +38,21 @@ class typeConversion {
         float f1 = 5.6f;
         int t1 = (int) f1;
         System.out.println(t1);
+
+        byte a_new = 10;
+        byte b_new = 30;
+
+        // Case 1: Assign result as byte WITHOUT cast
+        // byte result1 = a * b;  // COMPILATION ERROR: incompatible types: possible lossy conversion from int to byte
+        // System.out.println(result1);
+
+        
+        // Case 2: Assign result as int (no cast needed)
+        int result2 = a_new * b_new;  // Works fine - 10 * 30 = 300
+        System.out.println(result2); // prints 300
+
+        // Case 3: Assign result as byte WITH explicit cast
+        byte result3 = (byte) (a_new * b_new);  // Compiles, but overflows: 300 wraps around to 44
+        System.out.println(result3); // prints 44
     }
 }
