@@ -15,6 +15,19 @@ class typeConversion {
 
         // int x = 5.6; //This case is actually not possible because it is a double value
         // so we have to conver this to float first, for which we do the below one
+        float f = 5.6f;
+        int x = (int) f; // we lose the decimal part (.6), x becomes 5
+        System.out.println(x);
 
+        int a2 = 12;
+        byte k2 = (byte) a2;
+        System.out.println(k2);
+
+        // What if we go beyond the byte range
+        int a3 = 257;
+        // What Happens - byte can hold 256 values in the range -128 to 127.
+        // 257 is out of range, so it wraps around: 257 % 256 = 1, so k3 becomes 1
+        byte k3 = (byte) a3;
+        System.out.println(k3);
     }
 }
