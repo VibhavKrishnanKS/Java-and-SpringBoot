@@ -1,5 +1,11 @@
 class Literals {
     public static void main(String[] args) {
+
+        // Literal - Value written directly in your code - a fixed value that appears exactly as written with no computation
+        // Values that are computer via expression/method/variable - even though they get assigned at the end they aren't considered as Literals
+
+        // ASCII - hold around 128 values
+        // UNICODE - nearly holds around (~ 1.1 Million)
         
         // What if you want to work with Binary formats
         int num1 = 0b101; // Binary Representation of (5)
