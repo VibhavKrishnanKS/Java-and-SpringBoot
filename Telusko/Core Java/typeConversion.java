@@ -14,6 +14,7 @@ class typeConversion {
         byte b1 = 127;
         int a1 = 12;
         b = (byte) a;
+        System.out.println(b);
 
         // int x = 5.6; //This case is actually not possible because it is a double value
         // so we have to conver this to float first, for which we do the below one
