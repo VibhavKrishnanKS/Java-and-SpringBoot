@@ -1,5 +1,7 @@
 class typeConversion {
     public static void main(String[] args) {
+        // CONVERSION - This is something which is implicit
+        // CASTING - This is something which is explicit
         byte b = 127;
         int a = 256;
 
@@ -20,7 +22,8 @@ class typeConversion {
         System.out.println(x);
 
         int a2 = 12;
-        byte k2 = (byte) a2;
+        // NEW CASE - We can also type without spaces as well and this will work
+        byte k2 = (byte)a2;
         System.out.println(k2);
 
         // What if we go beyond the byte range
@@ -29,5 +32,10 @@ class typeConversion {
         // 257 is out of range, so it wraps around: 257 % 256 = 1, so k3 becomes 1
         byte k3 = (byte) a3;
         System.out.println(k3);
+
+        // What happens below - we lose the decimal part (.6), t1 becomes 5
+        float f1 = 5.6f;
+        int t1 = (int) f1;
+        System.out.println(t1);
     }
 }
