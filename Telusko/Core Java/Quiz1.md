@@ -22,4 +22,4 @@
 
 6. What does a high-order bit represent for an integer?
 
-   The high-order bit (most significant bit, or MSB) is the sign bit. In Java's two's complement representation, if the MSB is 0, the number is positive; if the MSB is 1, the number is negative. So the high-order bit determines the sign of the integer. 
+   The high-order bit (most significant bit, or MSB) is the sign bit in Java's two's complement representation. If the MSB is 0, the number is positive; if the MSB is 1, the number is negative. For example, in a byte: `00000101` = 5 (MSB=0, positive), `11111011` = -5 (MSB=1, negative). The MSB carries a negative weight (-128 for a byte), so setting it to 1 makes the number negative. 
