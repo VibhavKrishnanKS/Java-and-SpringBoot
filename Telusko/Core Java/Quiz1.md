@@ -18,4 +18,8 @@
 
 5. What is the default value assigned to a variable of boolean type?
 
-   `false`. Instance and static boolean variables default to `false` if not explicitly initialized. 
+   `false`. Instance and static boolean variables default to `false` if not explicitly initialized.
+
+6. What does a high-order bit represent for an integer?
+
+   The high-order bit (most significant bit, or MSB) is the sign bit. In Java's two's complement representation, if the MSB is 0, the number is positive; if the MSB is 1, the number is negative. So the high-order bit determines the sign of the integer. 
