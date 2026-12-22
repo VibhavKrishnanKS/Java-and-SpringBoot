@@ -40,4 +40,53 @@
    - Arithmetic works the same for positive and negative numbers (no special circuitry needed)
    - No "negative zero" problem (sign-magnitude has +0 and -0)
    - One extra representable number (-128 to +127 instead of -127 to +127)
-   - Subtraction is just addition (A - B = A + (-B)) 
+   - Subtraction is just addition (A - B = A + (-B))
+
+7. What is sign extension in Java?
+
+   Sign extension is an operation that preserves a number's sign when widening (increasing bits). When casting a smaller signed type to a larger signed type (e.g., `byte` to `int`), the extra bits are filled with the original MSB (most significant bit). If MSB=0 (positive), extra bits are filled with 0. If MSB=1 (negative), extra bits are filled with 1.
+
+   **Examples:**
+   - `byte 10` (`00001010`) → `int`: `00000000 00000000 00000000 00001010` (MSB=0, filled with 0s)
+   - `byte -10` (`11110110`) → `int`: `11111111 11111111 11111111 11110110` (MSB=1, filled with 1s)
+
+   **Zero extension (for unsigned types):** When casting `char` (unsigned) to other types, extra bits are filled with 0, not the MSB. This is why `char` is special — it's the only unsigned primitive in Java.
+
+8. What happens during narrowing conversion (casting to a smaller type)?
+
+   Two different rules apply:
+
+   **Decimal → whole number (e.g., `double` to `int`):**
+   - Truncates toward zero: `3.99` → `3`, `-3.99` → `-3`
+   - If value is too big, it saturates at the type's max/min: `(int) 1e20` → `Integer.MAX_VALUE`
+   - `NaN` becomes `0`
+
+   **Whole number → smaller whole number (e.g., `int` to `byte`):**
+   - Keeps only the low bits, discards the rest
+   - No saturation, no rounding
+   - Example: `(byte) 200` → keeps low 8 bits `11001000` = `-56` (MSB=1 makes it negative)
+   - Example: `(byte) 300` → keeps low 8 bits `00101100` = `44`
+
+9. What is integer overflow in Java?
+
+   Java integer types have a fixed range. When you exceed the range, the value wraps around silently — no exception, no warning. It's like an odometer rolling over.
+
+   **Examples:**
+   - `Integer.MAX_VALUE + 1` → `Integer.MIN_VALUE` (-2147483648)
+   - `byte 127 + 1` → `-128`
+   - `long` math with only `int` literals overflows before widening: `24 * 60 * 60 * 1000 * 1000` (computed as `int`) → wrong result. Fix: `24L * 60 * 60 * 1000 * 1000`
+
+   **To catch overflow:** Use `Math.addExact()`, `Math.subtractExact()`, `Math.multiplyExact()` — they throw `ArithmeticException` on overflow instead of wrapping silently.
+
+10. What is the "sneaky cast" in compound assignment operators?
+
+    Compound assignment operators (`+=`, `-=`, `*=`, etc.) automatically cast the result back to the variable's type. This can be surprising because the plain version would require an explicit cast.
+
+    **Example:**
+    ```java
+    byte b = 10;
+    b += 300;  // Compiles: equivalent to b = (byte) (b + 300) → b becomes 54
+    b = b + 300;  // Compilation error: incompatible types: possible lossy conversion from int to byte
+    ```
+
+    This is convenient for `char` and counters, but can lead to unexpected narrowing in other cases. 
