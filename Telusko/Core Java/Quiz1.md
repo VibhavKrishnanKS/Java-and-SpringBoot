@@ -29,8 +29,10 @@
    | Representation    | Binary    | How to compute                                   | How to read |
    |-------------------|-----------|--------------------------------------------------|-------------|
    | Sign-magnitude    | `10000101` | Set MSB to 1, keep magnitude                    | MSB = sign, rest = magnitude (5) |
-   | One's complement  | `11111010` | Invert all bits (`00000101` → `11111010`)        | MSB = sign, invert rest to get magnitude (5) |
-   | Two's complement  | `11111011` | Invert all bits, then add 1 (`00000101` → `11111010` → `11111011`) | MSB = sign, invert rest + 1 to get magnitude (5) |
+   | One's complement  | `11111010` | Invert ALL bits including MSB (`00000101` → `11111010`) | MSB = sign, invert rest to get magnitude (5) |
+   | Two's complement  | `11111011` | Invert ALL bits including MSB, then add 1 (`00000101` → `11111010` → `11111011`) | MSB = sign, invert rest + 1 to get magnitude (5) |
+
+   **Note:** In one's/two's complement, you invert ALL bits (including MSB) — the MSB becomes the sign bit as a result, not because you set it specially. In sign-magnitude, you DO treat the MSB specially by setting it to 1 for negative.
 
    **Why Java uses two's complement:**
    - Arithmetic works the same for positive and negative numbers (no special circuitry needed)
